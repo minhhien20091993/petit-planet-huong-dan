@@ -270,6 +270,13 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:v
 footer a{word-break:break-all}
 .srcs{margin:8px 0 0;padding-left:18px}
 .srcs li{margin-bottom:3px}
+
+/* VISITOR COUNTER */
+.visitor{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.visitor .v-num{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--green-d);font-variant-numeric:tabular-nums;min-width:64px}
+.visitor .v-txt b{display:block;color:var(--ink);font-size:15px}
+.visitor .v-txt span{font-size:13px}
+@media(max-width:560px){.visitor .v-num{font-size:28px;min-width:52px}}
 strong.hl{color:var(--green-d)}
 strong.ht{color:var(--terra-d)}
 
@@ -977,6 +984,10 @@ dialog#pop::backdrop{background:rgba(20,25,15,.55);backdrop-filter:blur(3px)}
   </section>
 
   <footer>
+    <div class="visitor" role="status" aria-live="polite">
+      <div class="v-num" id="visitCount">…</div>
+      <div class="v-txt"><b>Lượt truy cập trang</b><span>Tổng số lượt trang hướng dẫn này đã được mở, bắt đầu đếm từ 2/12/2026.</span></div>
+    </div>
     <p><b>Nguồn tham khảo &amp; đối chiếu</b> (truy cập đầu tháng 12/2026 — dữ liệu chủ yếu từ Final Beta, có thể thay đổi ở bản launch 4/12/2026; khi lệch nhau, trang ưu tiên petitplanet.wiki):</p>
     <ul class="srcs">
       <li>Petit Planet Wiki (nguồn chính — tên, công thức, icon trong game): <a href="https://petitplanet.wiki/" target="_blank" rel="noopener">petitplanet.wiki</a> · <a href="https://petitplanet.wiki/Dish" target="_blank" rel="noopener">/Dish</a> · <a href="https://petitplanet.wiki/Crafting" target="_blank" rel="noopener">/Crafting</a> · <a href="https://petitplanet.wiki/Cooking" target="_blank" rel="noopener">/Cooking</a></li>
@@ -1287,6 +1298,19 @@ dialog#pop::backdrop{background:rgba(20,25,15,.55);backdrop-filter:blur(3px)}
   });
   document.getElementById('popClose').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+
+  // Visitor counter — counts every page open via the Abacus counting service
+  var vc = document.getElementById('visitCount');
+  if (vc && window.fetch) {
+    fetch('https://abacus.jasoncameron.dev/hit/petit-planet-huong-dan/luot-truy-cap')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        vc.textContent = (d && typeof d.value === 'number') ? d.value.toLocaleString('vi-VN') : '—';
+      })
+      .catch(function(){ vc.textContent = '—'; });
+  } else if (vc) {
+    vc.textContent = '—';
+  }
 })();
 </script>
 </body>
