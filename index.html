@@ -190,8 +190,9 @@ body[data-pf="taffeh"] .diff{grid-template-columns:1fr}
 .station h3{font-size:17px}
 .station p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .skilltab{display:grid;gap:7px}
-.skillrow{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;align-items:center}
-@media(min-width:760px){.skillrow{grid-template-columns:64px 90px 1fr}}
+.skillrow{display:grid;grid-template-columns:64px 1fr;gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:14px;align-items:center}
+.skillrow span:nth-child(3){grid-column:1/-1}
+@media(min-width:760px){.skillrow{grid-template-columns:64px 90px 1fr}.skillrow span:nth-child(3){grid-column:auto}}
 .skillrow .slv{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;color:var(--green-d)}
 .skillrow .sexp{color:var(--muted);font-size:13px}
 .skillrow span{color:var(--muted)}
@@ -340,6 +341,11 @@ dialog#pop::backdrop{background:rgba(20,25,15,.55);backdrop-filter:blur(3px)}
       <div class="code"><div><small>Code nhận quà ra mắt</small><strong>PTPL1204</strong></div><span style="font-size:22px">🎁</span></div>
       <button class="copybtn" id="copyBtn" type="button">Sao chép code</button>
       <span class="copy-note" id="copyNote">Nhận <b>10 Curio Sea Whistles</b> · Nhập tại Settings → Account → Redemption Code · Hạn đến <b>3/1/2027, 10:00 (UTC+8)</b></span>
+    </div>
+    <div class="codebox" style="margin-top:10px">
+      <div class="code"><div><small>Code mới — đếm ngược ra mắt</small><strong>CUPTPL1204</strong></div><span style="font-size:22px">🎁</span></div>
+      <button class="copybtn" id="copyBtn2" type="button">Sao chép code</button>
+      <span class="copy-note" id="copyNote2">Nhận <b>Quartz ×1, Đá ×10, Bột ×100</b> · Nhập tại Settings → Account → Redemption Code · Hạn đến <b>24/2/2027, 23:59 (UTC+8)</b> · Code chính thức từ tài khoản X của Petit Planet ngày 28/11.</span>
     </div>
     <div class="beta-note">⚠️ <b>Về độ tin cậy số liệu:</b> phần lớn dữ liệu dưới đây là của <b>Final Beta</b> (kết thúc 19/10/2026, dữ liệu beta bị xóa), đối chiếu chính theo <b>petitplanet.wiki</b> — wiki cập nhật nhất — và các nguồn phụ petitplanetgame.wiki, petitplanet.life, petitplanetguide.net. Chỗ nào các nguồn lệch nhau, trang ghi theo petitplanet.wiki và chú thích rõ. Bản launch 4/12 có thể điều chỉnh — vào game thấy khác thì lấy số trong game làm chuẩn.</div>
   </div>
@@ -1059,6 +1065,8 @@ dialog#pop::backdrop{background:rgba(20,25,15,.55);backdrop-filter:blur(3px)}
       document.body.removeChild(ta);
     }
   });
+
+  var btn2 = document.getElementById('copyBtn2');   if (btn2) { btn2.addEventListener('click', function(){ var note2 = document.getElementById('copyNote2'); var orig2 = note2.innerHTML; function done2(){ btn2.textContent = 'Đã sao chép ✓'; note2.innerHTML = 'Đã sao chép <b>CUPTPL1204</b> — vào game dán vào Settings → Account → Redemption Code nhé.'; setTimeout(function(){ btn2.textContent = 'Sao chép code'; note2.innerHTML = orig2; }, 3500); } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText('CUPTPL1204').then(done2, function(){ note2.innerHTML = 'Không sao chép tự động được — code là <b>CUPTPL1204</b>, bạn gõ tay giúp mình nhé.'; }); } else { note2.innerHTML = 'Không sao chép tự động được — code là <b>CUPTPL1204</b>, bạn gõ tay giúp mình nhé.'; } }); }
 
   // Planet filter for roadmap
   var pfBtns = document.querySelectorAll('[data-pf]');
